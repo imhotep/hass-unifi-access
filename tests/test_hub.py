@@ -332,6 +332,46 @@ class TestHubWebSocketHandlers:
         assert len(events_received) == 1
         assert events_received[0][1]["guard_ids"] == ["guard-uuid-1", "guard-uuid-2"]
 
+    async def test_handle_remote_view_room_id_included_for_intercom(
+        self, hub: UnifiAccessHub
+    ) -> None:
+        """room_id included when the reporting device_type is UA-Intercom."""
+        msg = MagicMock()
+        msg.data.door_name = "Front Door"
+        msg.data.request_id = "req-abc"
+        msg.data.device_type = "UA-Intercom"
+        msg.data.door_guard_ids = []
+        msg.data.room_id = "room-uuid-1"
+
+        events_received: list[tuple[str, dict]] = []
+        hub.doors["door-001"].add_event_listener(
+            "doorbell_press", lambda e, a: events_received.append((e, a))
+        )
+
+        await hub._handle_remote_view(msg)
+
+        assert events_received[0][1]["room_id"] == "room-uuid-1"
+
+    async def test_handle_remote_view_room_id_excluded_when_empty(
+        self, hub: UnifiAccessHub
+    ) -> None:
+        """room_id not added when empty."""
+        msg = MagicMock()
+        msg.data.door_name = "Front Door"
+        msg.data.request_id = "req-abc"
+        msg.data.device_type = "UA-Intercom"
+        msg.data.door_guard_ids = []
+        msg.data.room_id = ""
+
+        events_received: list[tuple[str, dict]] = []
+        hub.doors["door-001"].add_event_listener(
+            "doorbell_press", lambda e, a: events_received.append((e, a))
+        )
+
+        await hub._handle_remote_view(msg)
+
+        assert "room_id" not in events_received[0][1]
+
     async def test_handle_remote_view_guard_ids_excluded_when_empty(
         self, hub: UnifiAccessHub
     ) -> None:

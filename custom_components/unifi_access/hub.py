@@ -599,6 +599,8 @@ class UnifiAccessHub:
         }
         if update.data.device_type in INTERCOM_HUB_TYPES and update.data.door_guard_ids:
             event_attributes["guard_ids"] = update.data.door_guard_ids
+        if update.data.device_type in INTERCOM_HUB_TYPES and update.data.room_id:
+            event_attributes["room_id"] = update.data.room_id
         _LOGGER.info(
             "Doorbell press on %s request id %s",
             door_name,
