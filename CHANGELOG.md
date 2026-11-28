@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `room_id` attribute on doorbell press events for intercom devices, identifying the directory entry that was called (#243).
+
 ## [3.0.16] - 2026-10-14
 
 ### Changed
