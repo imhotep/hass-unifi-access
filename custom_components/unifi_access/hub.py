@@ -845,7 +845,11 @@ class UnifiAccessHub:
             "method": method,
             "result": update.data.result,
         }
-        reader_entries = update.data.metadata.reader_capture
+        # G6 Entry readers leave reader_capture empty and name the reader that
+        # processed the event under camera instead.
+        reader_entries = (
+            update.data.metadata.reader_capture or update.data.metadata.camera
+        )
         if reader_entries:
             event_attributes["reader_id"] = reader_entries[0].id
             event_attributes["reader_name"] = reader_entries[0].display_name
