@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.18] - 2026-12-31
+
 ### Fixed
 - `reader_id` and `reader_name` are now set for entries at G6 Entry readers. The controller leaves `reader_capture` empty for these and names the reader under `camera`, so the attributes were missing and two G6 Entry readers on one hub could not be told apart (#119).
 
