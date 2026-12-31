@@ -165,7 +165,7 @@ One `Door Event` entity is created per door. It updates whenever the integration
 - `method` — opened method, when provided by the controller
 - `type`
 - `result` — examples: `ACCESS`, `BLOCKED`, `INCOMPLETE`
-- `reader_id` — MAC address / device ID of the reader that processed the event. Only present when the controller reports reader data.
+- `reader_id` — MAC address / device ID of the reader that processed the event (for a G6 Entry, its Protect camera ID). Only present when the controller reports reader data.
 - `reader_name` — display name of that reader (e.g. `UA-G2-PRO-BB7A`). Only present when the controller reports reader data.
 
 #### Warning regarding Door Events
